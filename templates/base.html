@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nazm Dashboard</title>
+    <!-- Tailwind CSS ulash -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        neon: '#39ff14', // Neon yashil rang
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen">
+
+    <!-- Navigatsiya paneli -->
+    <nav class="p-4 bg-white dark:bg-gray-800 shadow-md border-b-2 border-neon flex justify-between items-center">
+        <h1 class="text-2xl font-bold tracking-wider">NAZM<span class="text-neon">DASH</span></h1>
+
+        <!-- Dark/Light mode tugmasi -->
+        <button id="theme-toggle" class="p-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-neon hover:text-black transition-all">
+            🌙 / ☀️
+        </button>
+    </nav>
+
+    <!-- Asosiy kontent -->
+    <main class="p-6">
+        {% block content %}
+        <!-- Boshqa sahifalar shu yerga tushadi -->
+        {% endblock %}
+    </main>
+
+    <!-- Dark/Light mode ishlashi uchun JavaScript -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlElement.classList.toggle('dark');
+        });
+    </script>
+</body>
+</html>

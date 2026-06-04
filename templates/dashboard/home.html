@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto mt-10 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg border dark:border-gray-700">
+
+    <!-- Sarlavha -->
+    <h2 class="text-3xl font-semibold mb-4 border-l-4 border-neon pl-3 text-gray-900 dark:text-white">Xush kelibsiz!</h2>
+    <p class="text-lg text-gray-600 dark:text-gray-400 mb-6">
+        School 21 va Uzum ta'lim jarayonlarini rejalashtirish tizimi muvaffaqiyatli ishga tushdi.
+    </p>
+
+    <!-- Yangi vazifa qo'shish formasi -->
+    <form method="POST" class="mb-6 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+        {% csrf_token %}
+        <div class="text-gray-900 dark:text-white space-y-2">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="mt-4 w-full bg-neon text-black font-bold py-2 rounded hover:opacity-90 transition-opacity">
+            Qo'shish
+        </button>
+    </form>
+
+    <!-- Vazifalar ro'yxati -->
+    <h3 class="font-bold text-xl text-neon mb-3">Vazifalar ro'yxati</h3>
+    <ul class="space-y-2 mb-6">
+        {% for task in tasks %}
+        <li class="flex justify-between items-center p-3 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-600">
+            <div class="flex items-center space-x-2">
+                <!-- Kategoriya belgilari (Chiroyli ko'rinish uchun) -->
+                <span class="text-xs px-2 py-0.5 rounded font-semibold bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-300">
+                    {{ task.get_category_display }}
+                </span>
+                <span class="text-gray-900 dark:text-white {% if task.is_completed %}line-through text-gray-400 dark:text-gray-500{% endif %}">
+                    {{ task.title }}
+                </span>
+            </div>
+            <!-- Bajarilganlik holati tugmasi (Suroq belgilari ✅ va ⬜ ga almashtirildi) -->
+            <a href="{% url 'toggle_task' task.id %}" class="text-xl hover:scale-110 transition-transform">
+                {% if task.is_completed %}✅{% else %}⬜{% endif %}
+            </a>
+        </li>
+        {% empty %}
+        <p class="text-sm text-gray-400 py-2">Hozircha vazifalar yo'q.</p>
+        {% endfor %}
+    </ul>
+
+    <!-- Smenalar va Progress (Yonma-yon blok) -->
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Smenalar bloki -->
+        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-600">
+            <h3 class="font-bold text-xl text-neon mb-3">Jadval: Smenalar</h3>
+            {% if upcoming_shifts %}
+                <ul class="space-y-2">
+                {% for shift in upcoming_shifts %}
+                    <li class="p-2 bg-white dark:bg-gray-600 text-gray-900 dark:text-white rounded shadow-sm border-l-4
+                        {% if shift.shift_type == 'day' %}border-yellow-400
+                        {% elif shift.shift_type == 'night' %}border-blue-500
+                        {% else %}border-green-500{% endif %}">
+                        <span class="font-semibold">{{ shift.date|date:"d.m.Y" }}</span> - {{ shift.get_shift_type_display }}
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-sm mt-2 text-gray-400">Hozircha smenalar kiritilmagan.</p>
+            {% endif %}
+        </div>
+
+        <!-- Progress bloki -->
+        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-600">
+            <h3 class="font-bold text-xl text-neon mb-3">Vazifalar Progressi ({{ progress_percentage }}%)</h3>
+            <p class="text-sm mb-2 text-gray-600 dark:text-gray-300">
+                Jami: {{ total_tasks }} ta | Bajarildi: {{ completed_tasks }} ta
+            </p>
+
+            <div class="w-full bg-gray-300 dark:bg-gray-600 rounded-full h-4 mt-4">
+                <div class="bg-neon h-4 rounded-full transition-all duration-1000 ease-out" style="width: {{ progress_percentage }}%;"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Namoz vaqtlari bloki (Xatolari tuzatildi) -->
+    <div class="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-600">
+        <h3 class="font-bold text-xl text-neon mb-3">Bugungi Namoz Vaqtlari (O'MI)</h3>
+        <div id="prayer-times" class="grid grid-cols-2 md:grid-cols-6 gap-4">
+            {% if prayer_times %}
+                <div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-gray-600 rounded-lg shadow-sm border-b-2 border-neon hover:-translate-y-1 transition-transform">
+                    <span class="text-xs font-medium text-gray-500 dark:text-gray-300">Bomdod</span>
+                    <span class="text-base font-bold text-gray-800 dark:text-white mt-1">{{ prayer_times.tong_saharlik }}</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-gray-600 rounded-lg shadow-sm border-b-2 border-neon hover:-translate-y-1 transition-transform">
+                    <span class="text-xs font-medium text-gray-500 dark:text-gray-300">Quyosh</span>
+                    <span class="text-base font-bold text-gray-800 dark:text-white mt-1">{{ prayer_times.quyosh }}</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-gray-600 rounded-lg shadow-sm border-b-2 border-neon hover:-translate-y-1 transition-transform">
+                    <span class="text-xs font-medium text-gray-500 dark:text-gray-300">Peshin</span>
+                    <span class="text-base font-bold text-gray-800 dark:text-white mt-1">{{ prayer_times.peshin }}</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-gray-600 rounded-lg shadow-sm border-b-2 border-neon hover:-translate-y-1 transition-transform">
+                    <span class="text-xs font-medium text-gray-500 dark:text-gray-300">Asr</span>
+                    <span class="text-base font-bold text-gray-800 dark:text-white mt-1">{{ prayer_times.asr }}</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-gray-600 rounded-lg shadow-sm border-b-2 border-neon hover:-translate-y-1 transition-transform">
+                    <span class="text-xs font-medium text-gray-500 dark:text-gray-300">Shom</span>
+                    <span class="text-base font-bold text-gray-800 dark:text-white mt-1">{{ prayer_times.shom_iftor }}</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-3 bg-white dark:bg-gray-600 rounded-lg shadow-sm border-b-2 border-neon hover:-translate-y-1 transition-transform">
+                    <span class="text-xs font-medium text-gray-500 dark:text-gray-300">Xufton</span>
+                    <span class="text-base font-bold text-gray-800 dark:text-white mt-1">{{ prayer_times.xufton }}</span>
+                </div>
+            {% else %}
+                <p class="text-red-500 text-sm col-span-2 md:col-span-6">O'MI API bilan ulanishda xatolik yuz berdi. Internet aloqasini tekshiring.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
