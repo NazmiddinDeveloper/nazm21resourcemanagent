@@ -1,51 +1,168 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="uz" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nazm Dashboard</title>
-    <!-- Tailwind CSS ulash -->
+    <title>SA'Y | Build Every Day</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
                     colors: {
-                        neon: '#39ff14', // Neon yashil rang
+                        brand: {
+                            darkBg: '#07111F',
+                            darkSurf: '#0B1628',
+                            darkCard: '#122038',
+                            darkAccent: '#7CFF4F',
+                            lightBg: '#F8FAFC',
+                            lightSurf: '#FFFFFF',
+                            lightCard: '#F1F5F9',
+                            lightAccent: '#22C55E',
+                            success: '#22C55E',
+                            warning: '#F59E0B',
+                            danger: '#EF4444'
+                        }
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(124, 255, 79, 0.15)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
                     }
                 }
             }
         }
     </script>
+    <style>
+        /* Custom Scrollbar & Utility */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #122038; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #1e3a63; }
+
+        /* Modal Animation */
+        .modal-enter { animation: modalFadeIn 0.3s ease-out forwards; }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Checkbox Custom Ring */
+        .task-checkbox:checked + div {
+            background-color: #22C55E;
+            border-color: #22C55E;
+        }
+    </style>
 </head>
-<body class="bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen">
+<body class="bg-brand-lightBg dark:bg-brand-darkBg text-gray-800 dark:text-gray-200 transition-colors duration-300 antialiased h-screen flex overflow-hidden selection:bg-brand-darkAccent selection:text-black">
 
-    <!-- Navigatsiya paneli -->
-    <nav class="p-4 bg-white dark:bg-gray-800 shadow-md border-b-2 border-neon flex justify-between items-center">
-        <h1 class="text-2xl font-bold tracking-wider">NAZM<span class="text-neon">DASH</span></h1>
+    <aside class="hidden md:flex flex-col w-64 bg-brand-lightSurf dark:bg-brand-darkSurf border-r border-gray-200 dark:border-gray-800/50 pt-6 pb-4 px-4 z-10 shadow-lg">
+        <div class="flex items-center gap-3 px-2 mb-10 cursor-pointer group">
+            <div class="w-8 h-8 rounded-lg bg-brand-lightAccent dark:bg-brand-darkAccent flex items-center justify-center text-white dark:text-black font-bold text-xl shadow-glow transition-transform group-hover:scale-105">
+                S
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">SA'Y</h1>
+                <p class="text-[10px] uppercase tracking-widest text-gray-500 dark:text-gray-400 font-medium mt-[-2px]">Build Every Day</p>
+            </div>
+        </div>
 
-        <!-- Dark/Light mode tugmasi -->
-        <button id="theme-toggle" class="p-2 bg-gray-200 dark:bg-gray-700 rounded-lg hover:bg-neon hover:text-black transition-all">
-            🌙 / ☀️
-        </button>
+        <nav class="flex-1 space-y-2">
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 bg-gray-100 dark:bg-brand-darkCard text-brand-lightAccent dark:text-brand-darkAccent rounded-xl font-medium transition-all">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Bosh sahifa
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-darkCard/50 rounded-xl font-medium transition-all group">
+                <i data-lucide="book-open" class="w-5 h-5 group-hover:text-brand-lightAccent dark:group-hover:text-brand-darkAccent transition-colors"></i> Ta'lim
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-darkCard/50 rounded-xl font-medium transition-all group">
+                <i data-lucide="moon" class="w-5 h-5 group-hover:text-brand-lightAccent dark:group-hover:text-brand-darkAccent transition-colors"></i> Ibadat
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-brand-darkCard/50 rounded-xl font-medium transition-all group">
+                <i data-lucide="briefcase" class="w-5 h-5 group-hover:text-brand-lightAccent dark:group-hover:text-brand-darkAccent transition-colors"></i> Uzum Smenalar
+            </a>
+        </nav>
+
+        <div class="mt-auto border-t border-gray-200 dark:border-gray-800/50 pt-4">
+            <button id="theme-toggle" class="w-full flex items-center justify-between px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-brand-darkCard rounded-xl transition-colors">
+                <span class="font-medium text-sm text-left">Tungi rejim</span>
+                <i data-lucide="sun-moon" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col h-screen overflow-hidden relative">
+
+        <header class="bg-brand-lightBg/80 dark:bg-brand-darkBg/80 backdrop-blur-xl sticky top-0 z-20 border-b border-gray-200/50 dark:border-gray-800/30 px-4 md:px-8 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="text-sm text-gray-500 dark:text-gray-400 font-medium" id="header-date"></span>
+                <h2 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white tracking-tight">Assalomu alaykum, Nazmiddin</h2>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-brand-lightCard dark:bg-brand-darkCard rounded-lg border border-gray-200 dark:border-gray-700/50">
+                    <i data-lucide="clock" class="w-4 h-4 text-brand-lightAccent dark:text-brand-darkAccent"></i>
+                    <span id="compact-clock" class="font-mono text-sm font-semibold tracking-wider"></span>
+                </div>
+                <button class="md:hidden p-2 text-gray-600 dark:text-gray-300">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-4 md:p-8 pb-28 md:pb-8">
+            <div class="max-w-5xl mx-auto w-full">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <nav class="md:hidden fixed bottom-0 w-full bg-brand-lightSurf/90 dark:bg-brand-darkSurf/90 backdrop-blur-xl border-t border-gray-200 dark:border-gray-800 pb-safe z-30 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] dark:shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
+        <div class="flex justify-around items-center h-16">
+            <a href="#" class="flex flex-col items-center gap-1 text-brand-lightAccent dark:text-brand-darkAccent w-1/4">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-1 text-gray-400 hover:text-gray-200 w-1/4">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+            </a>
+
+            <div class="w-1/4 flex justify-center -mt-6">
+                <button onclick="openModal()" class="w-12 h-12 rounded-full bg-brand-lightAccent dark:bg-brand-darkAccent text-white dark:text-black flex items-center justify-center shadow-lg shadow-brand-darkAccent/20">
+                    <i data-lucide="plus" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <a href="#" class="flex flex-col items-center gap-1 text-gray-400 hover:text-gray-200 w-1/4">
+                <i data-lucide="moon" class="w-5 h-5"></i>
+            </a>
+        </div>
     </nav>
 
-    <!-- Asosiy kontent -->
-    <main class="p-6">
-        {% block content %}
-        <!-- Boshqa sahifalar shu yerga tushadi -->
-        {% endblock %}
-    </main>
-
-    <!-- Dark/Light mode ishlashi uchun JavaScript -->
     <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Theme Toggle Logic
         const themeToggleBtn = document.getElementById('theme-toggle');
         const htmlElement = document.documentElement;
-
         themeToggleBtn.addEventListener('click', () => {
             htmlElement.classList.toggle('dark');
         });
+
+        // Date & Time Logic
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('header-date').textContent = now.toLocaleDateString('uz-UZ', options);
+
+            const clockEl = document.getElementById('compact-clock');
+            if(clockEl) clockEl.textContent = now.toLocaleTimeString('uz-UZ', { hour12: false });
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
     </script>
 </body>
 </html>
